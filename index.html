@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b12" />
+  <title>Prompt · Night City</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f7ff;
+      --muted: #a5adbf;
+      --line: rgba(255, 255, 255, 0.15);
+      --card: rgba(9, 13, 24, 0.72);
+      --cyan: #66e7ff;
+      --violet: #a281ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        linear-gradient(120deg, rgba(3, 6, 15, 0.94) 0%, rgba(7, 10, 24, 0.72) 48%, rgba(15, 9, 32, 0.78) 100%),
+        url("image/191baf6a-b248-4179-82d1-269934e73b7d.webp") center / cover fixed;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(91, 223, 255, 0.16), transparent 27rem),
+        radial-gradient(circle at 88% 21%, rgba(149, 85, 255, 0.18), transparent 24rem),
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+    }
+
+    .shell {
+      width: min(1440px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 34px 0 80px;
+    }
+
+    .topbar,
+    .hero-meta,
+    .card-footer {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar {
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(102, 231, 255, 0.58);
+      border-radius: 9px;
+      color: var(--cyan);
+      box-shadow: 0 0 22px rgba(102, 231, 255, 0.25), inset 0 0 12px rgba(102, 231, 255, 0.12);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #c6ccdc;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+
+    .status::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      content: "";
+      background: #75ffc3;
+      box-shadow: 0 0 12px #75ffc3;
+    }
+
+    .hero {
+      padding: clamp(80px, 13vw, 166px) 0 54px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--cyan);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 750;
+      letter-spacing: -0.065em;
+      line-height: 1.13;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(203, 230, 255, 0.75);
+      text-shadow: 0 0 26px rgba(102, 231, 255, 0.17);
+    }
+
+    .neon-highlight {
+      color: transparent;
+      background: linear-gradient(100deg, #79f1ff 8%, #d5c6ff 48%, #b582ff 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(102, 231, 255, 0.36), 0 0 48px rgba(167, 116, 255, 0.18);
+    }
+
+    .intro {
+      max-width: 530px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .hero-meta {
+      gap: 22px;
+      margin-top: 38px;
+      color: #d5daea;
+      font-size: 0.83rem;
+    }
+
+    .hero-meta strong {
+      color: var(--cyan);
+      font-size: 1.25rem;
+    }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .prompt-card {
+      position: relative;
+      display: flex;
+      min-height: 310px;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(21, 29, 49, 0.86), var(--card));
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .prompt-card::after {
+      position: absolute;
+      inset: auto -30% -45% auto;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      content: "";
+      background: radial-gradient(circle, rgba(96, 229, 255, 0.2), transparent 67%);
+      pointer-events: none;
+    }
+
+    .prompt-card:hover,
+    .prompt-card:focus-visible {
+      border-color: rgba(102, 231, 255, 0.63);
+      box-shadow: 0 23px 54px rgba(0, 0, 0, 0.34), 0 0 32px rgba(75, 213, 255, 0.14);
+      outline: none;
+      transform: translateY(-6px);
+    }
+
+    .card-index {
+      color: var(--violet);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+    }
+
+    .prompt-card h2 {
+      max-width: 13ch;
+      margin: 42px 0 12px;
+      color: var(--ink);
+      font-size: 1.58rem;
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+    }
+
+    .prompt-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+      line-height: 1.7;
+    }
+
+    .card-footer {
+      z-index: 1;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 24px;
+      color: #d8deeb;
+      font-size: 0.78rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      color: #c5ccdb;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .arrow {
+      color: var(--cyan);
+      font-size: 1.3rem;
+      transition: transform 220ms ease;
+    }
+
+    .prompt-card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 40px;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .site-notice {
+      max-width: 780px;
+      margin: 52px auto 0;
+      padding: 18px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #8f98ad;
+      background: rgba(7, 10, 20, 0.48);
+      font-size: 0.78rem;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .site-notice strong {
+      margin-right: 0.5em;
+      color: #c9d1e1;
+      font-weight: 650;
+    }
+
+    @media (max-width: 980px) {
+      .prompt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 36px, 1440px);
+        padding-top: 22px;
+      }
+
+      .status {
+        font-size: 0.68rem;
+      }
+
+      .hero {
+        padding-top: 86px;
+      }
+
+      .prompt-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prompt-card {
+        min-height: 270px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#prompt" aria-label="Prompt 首页"><span class="brand-mark">P</span> PromptHome</a>
+      <span class="status">系统在线</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Knowledge Modules / 2026</p>
+      <h1 id="page-title"><span class="neon-highlight">PromptHome</span>，<br /><span>提示词之家。</span></h1>
+      <p class="intro">这里仅收录由管理员编写、测试、验证并正式发布的 Prompt；每一项能力都有明确边界，确保可复用、可信赖。</p>
+      <div class="hero-meta"><span><strong id="prompt-count">02</strong> 个已发布 Prompt</span><span>编写 · 测试 · 验证 ·
+          发布</span></div>
+    </section>
+
+    <section id="prompt" class="prompt-grid" aria-label="Prompt 列表">
+      <a class="prompt-card" href="prompt/%E9%80%89%E8%82%A1%E7%AD%96%E7%95%A5.md">
+        <span class="card-index">01 / PROMPT</span>
+        <h2>首板猎手</h2>
+        <p>面向 A 股短线首板研究的选股、评分、风控与回测框架。</p>
+        <span class="card-footer"><span class="tags"><span class="tag">A股</span><span
+              class="tag">研究框架</span></span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="prompt-card" href="prompt/%E6%9C%80%E6%96%B0%E8%B5%84%E8%AE%AF.md">
+        <span class="card-index">02 / NEWS</span>
+        <h2>资讯信息策略</h2>
+        <p>联网检索、核验并汇总最新公开资讯，清晰标注来源、时效与不确定性。</p>
+        <span class="card-footer"><span class="tags"><span class="tag">联网检索</span><span
+              class="tag">信息核验</span></span><span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <footer class="site-notice">
+      <strong>使用声明</strong>本站内容仅供学习、研究与参考，不构成任何投资、交易或其他专业建议，亦不构成收益承诺。使用者应基于自身情况独立判断与决策，并自行承担因使用本站内容或据此采取行动所产生的相应风险与责任；在适用法律允许的范围内，本站不对任何直接或间接损失承担责任。
+    </footer>
+  </main>
+</body>
+
+</html>
